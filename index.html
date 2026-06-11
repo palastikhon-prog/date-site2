@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
@@ -51,10 +50,18 @@ position:relative;
 display:none;
 }
 
-input,select{
+input,select,textarea{
 width:90%;
 padding:10px;
 margin:10px;
+border:1px solid #ddd;
+border-radius:10px;
+box-sizing:border-box;
+}
+
+textarea{
+height:120px;
+resize:none;
 }
 </style>
 
@@ -67,8 +74,8 @@ margin:10px;
 <div id="page1">
 <h2>Ты хочешь пойти со мной погулять? ❤️</h2>
 
-<button class="yes" onclick="next1()">Да</button> <button class="no" id="noBtn">Нет</button>
-
+<button class="yes" onclick="next1()">Да</button>
+<button class="no" id="noBtn">Нет</button>
 </div>
 
 <div id="page2" class="hidden">
@@ -90,7 +97,6 @@ margin:10px;
 <input id="customPlace" placeholder="Если своё место">
 
 <button onclick="next3()">Дальше</button>
-
 </div>
 
 <div id="page4" class="hidden">
@@ -100,12 +106,37 @@ margin:10px;
 <input type="time" id="time">
 
 <button onclick="finish()">Готово</button>
-
 </div>
 
 <div id="page5" class="hidden">
+
 <h2>Ура! ❤️</h2>
+
 <p id="result"></p>
+
+<form action="https://formspree.io/f/mqeodgqv" method="POST">
+
+<input
+type="text"
+name="Имя"
+placeholder="Твоё имя"
+required>
+
+<textarea
+name="Ответ"
+placeholder="Что ты обо мне думаешь?"
+required></textarea>
+
+<input type="hidden" id="hiddenPlace" name="Место">
+<input type="hidden" id="hiddenDate" name="Дата">
+<input type="hidden" id="hiddenTime" name="Время">
+
+<button type="submit">
+Отправить ответ ❤️
+</button>
+
+</form>
+
 </div>
 
 </div>
@@ -151,6 +182,10 @@ document.getElementById("result").innerHTML=
 "Место: <b>"+place+
 "</b><br>Дата: <b>"+date+
 "</b><br>Время: <b>"+time+"</b>";
+
+document.getElementById("hiddenPlace").value=place;
+document.getElementById("hiddenDate").value=date;
+document.getElementById("hiddenTime").value=time;
 
 document.getElementById("page4").classList.add("hidden");
 document.getElementById("page5").classList.remove("hidden");
