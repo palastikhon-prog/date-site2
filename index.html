@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Приглашение ❤️</title>
+
+<style>
+body{
+font-family:Arial,sans-serif;
+background:#ffe6f0;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+margin:0;
+text-align:center;
+}
+
+.card{
+background:white;
+padding:30px;
+border-radius:20px;
+box-shadow:0 0 15px rgba(0,0,0,.2);
+width:90%;
+max-width:500px;
+}
+
+button{
+padding:12px 25px;
+margin:10px;
+border:none;
+border-radius:10px;
+cursor:pointer;
+font-size:18px;
+}
+
+.yes{
+background:#4CAF50;
+color:white;
+}
+
+.no{
+background:#ff4d4d;
+color:white;
+position:relative;
+}
+
+.hidden{
+display:none;
+}
+
+input,select{
+width:90%;
+padding:10px;
+margin:10px;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="card">
+
+<div id="page1">
+<h2>Ты хочешь пойти со мной погулять? ❤️</h2>
+
+<button class="yes" onclick="next1()">Да</button> <button class="no" id="noBtn">Нет</button>
+
+</div>
+
+<div id="page2" class="hidden">
+<h2>Я так и знал, что ты меня выберешь 😊</h2>
+<button onclick="next2()">Дальше</button>
+</div>
+
+<div id="page3" class="hidden">
+<h2>Куда пойдем?</h2>
+
+<select id="place">
+<option>ВДНХ</option>
+<option>Ботанический сад</option>
+<option>Центр города</option>
+<option>Парк Горького</option>
+<option>Своё место</option>
+</select>
+
+<input id="customPlace" placeholder="Если своё место">
+
+<button onclick="next3()">Дальше</button>
+
+</div>
+
+<div id="page4" class="hidden">
+<h2>Выбери дату и время</h2>
+
+<input type="date" id="date">
+<input type="time" id="time">
+
+<button onclick="finish()">Готово</button>
+
+</div>
+
+<div id="page5" class="hidden">
+<h2>Ура! ❤️</h2>
+<p id="result"></p>
+</div>
+
+</div>
+
+<script>
+
+const noBtn=document.getElementById("noBtn");
+
+noBtn.addEventListener("mouseover",()=>{
+const x=Math.random()*300-150;
+const y=Math.random()*300-150;
+noBtn.style.transform=`translate(${x}px,${y}px)`;
+});
+
+function next1(){
+document.getElementById("page1").classList.add("hidden");
+document.getElementById("page2").classList.remove("hidden");
+}
+
+function next2(){
+document.getElementById("page2").classList.add("hidden");
+document.getElementById("page3").classList.remove("hidden");
+}
+
+function next3(){
+document.getElementById("page3").classList.add("hidden");
+document.getElementById("page4").classList.remove("hidden");
+}
+
+function finish(){
+
+let place=document.getElementById("place").value;
+let custom=document.getElementById("customPlace").value;
+
+if(place==="Своё место" && custom!==""){
+place=custom;
+}
+
+let date=document.getElementById("date").value;
+let time=document.getElementById("time").value;
+
+document.getElementById("result").innerHTML=
+"Место: <b>"+place+
+"</b><br>Дата: <b>"+date+
+"</b><br>Время: <b>"+time+"</b>";
+
+document.getElementById("page4").classList.add("hidden");
+document.getElementById("page5").classList.remove("hidden");
+}
+
+let today=new Date();
+let maxDate=new Date();
+maxDate.setDate(today.getDate()+7);
+
+document.getElementById("date").min=today.toISOString().split("T")[0];
+document.getElementById("date").max=maxDate.toISOString().split("T")[0];
+
+</script>
+
+</body>
+</html>
