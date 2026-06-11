@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
@@ -23,7 +24,7 @@ padding:30px;
 border-radius:20px;
 box-shadow:0 0 15px rgba(0,0,0,.2);
 width:90%;
-max-width:500px;
+max-width:550px;
 }
 
 button{
@@ -60,7 +61,7 @@ box-sizing:border-box;
 }
 
 textarea{
-height:120px;
+height:100px;
 resize:none;
 }
 </style>
@@ -74,8 +75,8 @@ resize:none;
 <div id="page1">
 <h2>Ты хочешь пойти со мной погулять? ❤️</h2>
 
-<button class="yes" onclick="next1()">Да</button>
-<button class="no" id="noBtn">Нет</button>
+<button class="yes" onclick="next1()">Да</button> <button class="no" id="noBtn">Нет</button>
+
 </div>
 
 <div id="page2" class="hidden">
@@ -97,6 +98,7 @@ resize:none;
 <input id="customPlace" placeholder="Если своё место">
 
 <button onclick="next3()">Дальше</button>
+
 </div>
 
 <div id="page4" class="hidden">
@@ -105,34 +107,39 @@ resize:none;
 <input type="date" id="date">
 <input type="time" id="time">
 
-<button onclick="finish()">Готово</button>
+<button onclick="finish()">Дальше ❤️</button>
+
 </div>
 
 <div id="page5" class="hidden">
 
-<h2>Ура! ❤️</h2>
-
-<p id="result"></p>
+<h2>Немного о тебе ❤️</h2>
 
 <form action="https://formspree.io/f/mqeodgqv" method="POST">
 
-<input
-type="text"
-name="Имя"
-placeholder="Твоё имя"
-required>
+<input type="text" name="Имя" placeholder="Твоё имя" required>
+
+<input type="text" name="Любимые цветы" placeholder="Любимые цветы 🌹">
+
+<input type="text" name="Любимая вкусняшка" placeholder="Любимая вкусняшка 🍫">
+
+<input type="text" name="Как мне одеться" placeholder="Как мне лучше одеться? 👔">
+
+<input type="text" name="Куда сводить покушать" placeholder="Куда тебя сводить покушать? 🍕">
+
+<input type="text" name="Любимая песня" placeholder="Любимая песня 🎵">
 
 <textarea
-name="Ответ"
+name="Что думаешь обо мне"
 placeholder="Что ты обо мне думаешь?"
 required></textarea>
 
-<input type="hidden" id="hiddenPlace" name="Место">
+<input type="hidden" id="hiddenPlace" name="Место встречи">
 <input type="hidden" id="hiddenDate" name="Дата">
 <input type="hidden" id="hiddenTime" name="Время">
 
 <button type="submit">
-Отправить ответ ❤️
+Отправить ❤️
 </button>
 
 </form>
@@ -177,11 +184,6 @@ place=custom;
 
 let date=document.getElementById("date").value;
 let time=document.getElementById("time").value;
-
-document.getElementById("result").innerHTML=
-"Место: <b>"+place+
-"</b><br>Дата: <b>"+date+
-"</b><br>Время: <b>"+time+"</b>";
 
 document.getElementById("hiddenPlace").value=place;
 document.getElementById("hiddenDate").value=date;
